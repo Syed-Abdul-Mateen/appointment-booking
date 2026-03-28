@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Appointments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Booking<span>Pro</span></h1>
+            </div>
+            <p class="subtitle">Select a date and time to reserve your slot.</p>
+        </header>
+
+        <main class="main-content">
+            <section class="date-section">
+                <h2>Select Date</h2>
+                <div class="date-picker-wrapper">
+                    <input type="date" id="date-picker" class="date-picker">
+                </div>
+                <!-- Dev tool to populate DB -->
+                <button id="dev-init-btn" class="secondary-btn" style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">Dev: Generate Slots for Date</button>
+            </section>
+
+            <section class="slots-section">
+                <h2>Available Slots</h2>
+                <div id="slots-container" class="slots-grid">
+                    <!-- Slots dynamic container -->
+                </div>
+                <div id="slots-loading" class="loader hidden"></div>
+                <div id="slots-empty" class="empty-state hidden">No slots available for this date.</div>
+            </section>
+            
+            <div id="booking-action-bar" class="action-bar hidden">
+                <span id="selected-count">1 slot selected</span>
+                <button id="book-selected-btn" class="primary-btn">Book Slots</button>
+            </div>
+        </main>
+
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+    
+    <!-- Modal for booking confirmation -->
+    <div id="booking-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Confirm Booking</h3>
+            <p>Are you sure you want to book the following slots?<br><br><strong id="modal-slot-time"></strong></p>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="secondary-btn">Cancel</button>
+                <button id="modal-confirm" class="primary-btn">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
